@@ -144,7 +144,8 @@ jobs:
             name=${{ github.repository }},enable=${{ github.event.repository.fork == false }}
             ghcr.io/${{ github.repository }}
           tags: |
-            type=ref,event=branch
+            type=raw,value=master
+            type=raw,value=mdns-ipv6-dbcf471
             type=semver,pattern={{version}},enable=false
             type=match,pattern=v(.*),group=1
 
@@ -162,7 +163,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Login to GitHub Container Registry
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -208,7 +209,8 @@ jobs:
             suffix=-hardware,onlatest=true
             latest=auto
           tags: |
-            type=ref,event=branch
+            type=raw,value=master
+            type=raw,value=mdns-ipv6-dbcf471
             type=semver,pattern={{version}},enable=false
             type=match,pattern=v(.*),group=1
 
@@ -226,7 +228,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Login to GitHub Container Registry
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
@@ -266,7 +268,8 @@ jobs:
             suffix=-rockchip,onlatest=true
             latest=auto
           tags: |
-            type=ref,event=branch
+            type=raw,value=master
+            type=raw,value=mdns-ipv6-dbcf471
             type=semver,pattern={{version}},enable=false
             type=match,pattern=v(.*),group=1
 
@@ -284,7 +287,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Login to GitHub Container Registry
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
